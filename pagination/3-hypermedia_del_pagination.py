@@ -3,7 +3,7 @@
 Deletion-resilient hypermedia pagination of a dataset.
 """
 import csv
-from typing import Any, Dict, List
+from typing import Dict, List
 
 
 class Server:
@@ -39,7 +39,7 @@ class Server:
         return self.__indexed_dataset
 
     def get_hyper_index(self, index: int = None,
-                        page_size: int = 10) -> Dict[str, Any]:
+                        page_size: int = 10) -> Dict:
         """Return a page starting at index, skipping over deleted rows.
         """
         index = 0 if index is None else index
@@ -54,6 +54,8 @@ class Server:
         while current <= last and len(data) < page_size:
             if current in rows:
                 data.append(rows[current])
+            current += 1
+        while current <= last and current not in rows:
             current += 1
 
         return {
